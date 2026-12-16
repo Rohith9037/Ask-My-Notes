@@ -1,9 +1,9 @@
 # test_search.py - checks that the notes box finds the right pieces
-from ingest import collection
+from ingest import query_notes
 
 question = input("Ask something: ")
-results = collection.query(query_texts=[question], n_results=3)
+pieces, metadatas = query_notes(question, top_k=3)
 
-for text, info in zip(results["documents"][0], results["metadatas"][0]):
+for text, info in zip(pieces, metadatas):
     print("\n---", info["source"], "| page", info["page"], "---")
     print(text[:300])

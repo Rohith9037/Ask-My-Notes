@@ -1,4 +1,11 @@
 venv/
+.venv/
 node_modules/
+dist/
 .env
 notes_db/
+__pycache__/
+*.pyc
+
+.vercel
+.env*

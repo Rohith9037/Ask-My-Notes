@@ -1,7 +1,7 @@
 fastapi
 uvicorn
 groq
-chromadb
+upstash-vector
 pypdf
 python-dotenv
 python-multipart
