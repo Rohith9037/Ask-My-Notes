@@ -93,3 +93,19 @@ async def upload(file: UploadFile):
         "pieces": count_pieces(),
         "added": count,
     }
+
+
+# ---------- DAY 3: the agent door ----------
+from agent_langchain import ask_agent
+
+
+@app.post("/agent")
+def agent(q: Question):
+    answer, steps = ask_agent(q.question)
+    return {"answer": answer, "steps": steps}
+
+
+# ---------- DAY 3: the live voice door ----------
+from voice import router as voice_router
+
+app.include_router(voice_router)
